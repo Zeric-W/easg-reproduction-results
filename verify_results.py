@@ -5,6 +5,8 @@ import json
 import math
 import re
 import statistics
+import subprocess
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -126,9 +128,43 @@ def verify_speed(wave):
           f'{sum(int(r["success"])*int(r["within_120s"]) for r in rows)} successful within 120 s.')
 
 
+def verify_final_study():
+    wave6 = SPEED / 'wave6'
+    subprocess.run([sys.executable, '-B', str(wave6 / 'verify6.py')], check=True)
+    banana = read_csv(SPEED / 'wave5/all_trials.csv') + read_csv(wave6 / 'trials.csv')
+    equal((len(banana), sum(int(r['success']) for r in banana)), (60, 7), 'banana totals')
+    cross = SPEED / 'cross'
+    trials = read_csv(cross / 'closed_loop.csv')
+    key = lambda row: (row['task'], row['mode'], int(row['seed']))
+    expected = {(task, mode, seed) for task in ('1.1.2', '1.2.1')
+                for mode in ('fixed640', 'adaptive640', 'fixed512', 'adaptive512')
+                for seed in (42, 1042)}
+    equal(Counter(map(key, trials)), Counter(expected), 'cross-task design')
+    equal([key(t) for t in trials if int(t['success'])], [('1.2.1', 'fixed512', 42)], 'successes')
+    requests = read_csv(cross / 'requests.csv')
+    equal(len(requests), 379, 'decisions')
+    errors = {(key(r), int(r['step'])) for r in read_csv(cross / 'errors.csv')}
+    equal(len(errors), 107, 'execution errors')
+    for trial in trials:
+        k = key(trial)
+        steps = [r for r in requests if key(r) == k]
+        equal([int(r['step']) for r in steps], list(range(1, 1+int(trial['turns']))), k)
+        for i, r in enumerate(steps, 1):
+            equal(int(r['visual_tokens']), i*(576 if k[1].endswith('512') else 900), k)
+            equal(r['error'] == 'True', (k, i) in errors, k)
+            check(0 <= int(r['reasoning_tokens']) <= int(r['budget']), k)
+        for source, total in [('reasoning_tokens', 'reasoning'), ('visual_tokens', 'visual')]:
+            equal(sum(int(r[source]) for r in steps), int(trial[total]), (k, total))
+    for name, counts in [('history.csv', (150, 2912)), ('motion/summary.csv', (436, 53514))]:
+        rows = [r for r in read_csv(cross / name) if r['task'] != 'all']
+        equal(tuple(sum(int(r[k]) for r in rows) for k in ('episodes', 'steps')), counts, name)
+    print('Verified 60 banana episodes, 16 cross-task trials and 379 decisions. Offline checks separate.')
+
+
 if __name__ == '__main__':
     verify_model_results()
     verify_speed(4)
     if (SPEED/'wave5').exists():
         verify_speed(5)
+    verify_final_study()
     equal(len(list((BASE/'videos').rglob('*.mp4'))), 19, 'video count')

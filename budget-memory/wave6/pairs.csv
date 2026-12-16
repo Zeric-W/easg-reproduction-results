@@ -1,0 +1,4 @@
+seed,first_cue,first_action_difference,first_image_difference,first_text_difference,first_budget_difference,action_diverged_before_cue,common_steps
+42,,1,1,2,3,,28
+1042,7,1,1,2,15,1,26
+2042,8,1,1,2,,1,19

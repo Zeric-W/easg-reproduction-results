@@ -1,0 +1,30 @@
+{
+  "start": "2026-12-16T09:00:43.277791+00:00",
+  "pid": 9,
+  "seed": null,
+  "device": "CPU",
+  "threads": 1,
+  "command": [
+    "python3",
+    "-B",
+    "replay.py",
+    "<libero_spatial>"
+  ],
+  "source": "libero_spatial",
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "h5py": "3.12.1",
+  "commit": null,
+  "code": {
+    "schedule.py": "aa96b361d4a8208d05ffd997a18a23be6c2c924603e3f87a5893c8f01a486319",
+    "replay.py": "9ff7da366354542a81bbdbfc0ff800e9523545f718b69e0b86c8984716500ca5",
+    "test_motion.py": "a352fc72a904b737126b1a9144661e2998ae3481aba45443d07f043a51fad767"
+  },
+  "previous_displacements": 8,
+  "ratio": 0.5,
+  "high": 512,
+  "routine": 192,
+  "state": "complete",
+  "exit_code": 0,
+  "end": "2026-12-16T09:00:45.430232+00:00"
+}
