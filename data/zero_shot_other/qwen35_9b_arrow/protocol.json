@@ -1,0 +1,52 @@
+{
+  "task": "1.1.3",
+  "instruction": "Pick up the banana and put it on the plate.",
+  "model": "surogate/Qwen3.5-9B-NVFP4",
+  "revision": "3410fbc4f4075661f58f6b222d05b6dde646b8c1",
+  "weights_sha256": "a1304acf8325cee90075bf8eb7f5e973ef893c7d497ded92e7d720f0e7178749",
+  "backend": "vLLM 0.34.0",
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "top_k": 20,
+  "presence_penalty": 1.5,
+  "enable_thinking": true,
+  "local_combined_max_output_tokens": 32768,
+  "max_model_len": 262144,
+  "source_protocol": "output/models/Qwen3.5-397B-A17B/dashscope_paper_group1_official_prompt_v1/protocol.json",
+  "official_prompt": {
+    "repository": "https://github.com/General-Robo/EASG",
+    "commit": "ca10d8f9a08ceea1b8e6d6838391bb2d711544e1",
+    "path": "script/prompt/prompt.txt",
+    "sha256": "2fd8e41dc49a7f1af04b913863782fb07bf9107aaaaa0870e0d4f30f69804102"
+  },
+  "image_order": [
+    "external.jpg",
+    "wrist_tcp.jpg",
+    "wrist.jpg"
+  ],
+  "max_turns": 65,
+  "history": "continuous",
+  "scene": "nominal_fixed",
+  "score": "terminal_physical_state",
+  "image_encoding": "JPEG Q90",
+  "conditions": [
+    "baseline",
+    "arrow"
+  ],
+  "trials_per_condition": 3,
+  "first_step_seeds": [
+    42,
+    1042,
+    2042
+  ],
+  "seed_policy": "Matched within pair, increment by one for each turn",
+  "timing": "From start of the first observation to rollout termination. Simulation time excludes inference. Wall time includes inference and concurrent server load, excludes scene and model startup. Completion time is defined only for terminal successes.",
+  "arrow": "Magenta TCP to current banana bounding-box-center rigid origin projected in wrist view. Screen-edge clipping for offscreen centers in front; behind-camera centers omitted. Same text and unmodified external/raw wrist images.",
+  "source_sha256": {
+    "experiments/banana_arrow/trial.py": "fde56c7cc0e4cc6684e5b1ca583587647b81230d8ae2fb2ea5eef86b4b7904af",
+    "script/run.py": "439f9568317dc8508bb4f9b2f6a5d09cf75f0897c75ca896c20c5ceb6191335e",
+    "script/observation.py": "7f791a95a0b324f6d9eaa17feb80625ac8e58949e41b821dfcd42621d867c64f",
+    "experiments/paper_group1/trial.py": "4b722d5bdaed83d1a86204da39813409b66f0e193ca96f1c07993fbe9f784e7d",
+    "script/prompt/prompt.txt": "2fd8e41dc49a7f1af04b913863782fb07bf9107aaaaa0870e0d4f30f69804102"
+  }
+}

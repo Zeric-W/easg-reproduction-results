@@ -1,0 +1,105 @@
+{
+  "task": "1.1.3",
+  "model": "gittensor-model-hub/Qwen3.8-27B-NVFP4-RTX5090",
+  "conditions": [
+    "C1_mem_recent1_xhigh",
+    "C2_mem_recent1_nothink",
+    "C3_mem_recent1_low256",
+    "C4_adaptive_v1"
+  ],
+  "seeds": [
+    42,
+    1042,
+    2042
+  ],
+  "max_turns": 40,
+  "camera": "replace_wrist",
+  "opposite_view": "front32",
+  "image_order": [
+    "external.jpg",
+    "wrist_tcp.jpg",
+    "external_opposite.jpg"
+  ],
+  "anchor": false,
+  "reference": "output/models/gittensor-model-hub@Qwen3.8-27B-NVFP4-RTX5090/banana_front32_20261215",
+  "server": {
+    "gpu": 6,
+    "model": "gittensor-model-hub/Qwen3.8-27B-NVFP4-RTX5090",
+    "backend": "flashinfer_cutlass",
+    "kv_cache_dtype": "fp8",
+    "max_model_len": 32768,
+    "started_utc": "2026-12-16T02:00:57Z"
+  },
+  "simulation_gpus": [
+    0,
+    2
+  ],
+  "order": [
+    [
+      1,
+      42
+    ],
+    [
+      2,
+      1042
+    ],
+    [
+      1,
+      2042
+    ],
+    [
+      3,
+      42
+    ],
+    [
+      4,
+      1042
+    ],
+    [
+      1,
+      1042
+    ],
+    [
+      2,
+      2042
+    ],
+    [
+      4,
+      42
+    ],
+    [
+      3,
+      2042
+    ],
+    [
+      4,
+      2042
+    ],
+    [
+      3,
+      1042
+    ],
+    [
+      2,
+      42
+    ]
+  ],
+  "source_sha256": {
+    "experiments/banana_speed/wave1.py": "609256016f0fa43f18bffb00c873f5985224f03f8ac040bba81f954863c24683",
+    "experiments/banana_speed/sim.py": "22f855ace77c91f0bfe14a51874c09547602fffeb17614719697e62e29652298",
+    "experiments/banana_speed/trial.py": "b54f16c0aed9d66790fa66ab02bce0eb1f5d299a3517d89cdbd94501bedd3da0",
+    "experiments/banana_speed/launch.py": "e237502f285af9ece9bd0f5409b670e09f51a103dbf7db14f3ce3132eb0c1047",
+    "experiments/banana_speed/policy.py": "3fd4ec27580b8910cbef29acd0454986723672449c386e6d1f326965553d9af8",
+    "experiments/banana_speed/serve.sh": "3dbe889fbfd866b76b9c59b8aefc3fadf44a9d62fd6b52e746b3dc3f1c938175",
+    "experiments/banana_speed/smoke.py": "667bbd10b8eeb65d220c16ccdc78eaf7c4f717103f1b57f27acb6e107685288e",
+    "script/run.py": "551aefc5e99a3c330a9e065f47476f931046957741b94b62302c4e63f43da61c",
+    "script/observation.py": "ae4c3f38213b03bf2b6da8a88545f318b1062c865552306b9f84373afadec772",
+    "script/control_robot.py": "c61469c0683f653fea2ebaecf84d14dd4b24940cc03832a1da6dd035c89ed043",
+    "script/construct_scene/base.py": "7bf99a2ab3aa69231ba05e917d48466c8ad78fedc2ef28c5b444c7e50188ad0c",
+    "script/construct_scene/tabletop.py": "482c4a9e721e75bbb4c3f058cbef9c8025a7302316313a9bfda6fea0e862cac2",
+    "script/construct_scene/pick_place.py": "3d215a654e71492acaae7ac59b2b865a9038f92c23f2d2f7ff191282f52ad546",
+    "experiments/paper_group1/trial.py": "4b722d5bdaed83d1a86204da39813409b66f0e193ca96f1c07993fbe9f784e7d",
+    "experiments/banana_arrow/local_vllm.py": "f8784d7dba1502bda2c5383151315889110fbe8d4f4f4402c909f5f926545657",
+    "experiments/banana_arrow/camera_views.py": "73af2cececeb5b21543b89447e1a49021d4ad9281ec679f21b8f5994e61417f1"
+  }
+}

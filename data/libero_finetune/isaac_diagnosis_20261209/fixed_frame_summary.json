@@ -1,0 +1,131 @@
+{
+  "pick_place_banana": {
+    "repeat_original": {
+      "n": 44,
+      "exact": 18,
+      "same_grip": 41,
+      "median_translation_difference_cm": 0.0,
+      "nonzero_pairs": 44,
+      "median_translation_cosine": 1.0,
+      "fresh_original_equals_archive": 26
+    },
+    "swapped_instruction": {
+      "n": 44,
+      "exact": 0,
+      "same_grip": 44,
+      "median_translation_difference_cm": 1.2174836008277155,
+      "nonzero_pairs": 44,
+      "median_translation_cosine": 0.9736055237986193,
+      "fresh_original_equals_archive": 26
+    }
+  },
+  "close_drawer": {
+    "repeat_original": {
+      "n": 27,
+      "exact": 23,
+      "same_grip": 27,
+      "median_translation_difference_cm": 0.0,
+      "nonzero_pairs": 27,
+      "median_translation_cosine": 1.0,
+      "fresh_original_equals_archive": 24
+    },
+    "swapped_instruction": {
+      "n": 27,
+      "exact": 0,
+      "same_grip": 26,
+      "median_translation_difference_cm": 0.7315247730419506,
+      "nonzero_pairs": 27,
+      "median_translation_cosine": 0.9969181238954288,
+      "fresh_original_equals_archive": 24
+    }
+  },
+  "successful_banana_recovery": {
+    "frames": 20,
+    "require_closed": 11,
+    "predicted_closed": 0,
+    "predicted_down": 11,
+    "lift_predicted_world_z_cm": [
+      -1.9760985295934685,
+      -2.549124148002108
+    ],
+    "carry_ref_cosines": [
+      -0.24897542154371044,
+      -0.39672813870715146,
+      -0.2508711806971357,
+      -0.2927795140490057,
+      -0.3326090735007249,
+      -0.3845781163942223,
+      -0.674788297448396
+    ]
+  },
+  "libero_training_reference": {
+    "last_open_before_close": {
+      "n": 20,
+      "correct": 20
+    },
+    "first_close": {
+      "n": 20,
+      "correct": 20
+    },
+    "mid_closed": {
+      "n": 20,
+      "correct": 20
+    },
+    "first_reopen": {
+      "n": 20,
+      "correct": 20
+    }
+  },
+  "input_swap": {
+    "III": {
+      "n": 11,
+      "closed": 0
+    },
+    "IIL": {
+      "n": 11,
+      "closed": 0
+    },
+    "ILI": {
+      "n": 11,
+      "closed": 1
+    },
+    "ILL": {
+      "n": 11,
+      "closed": 0
+    },
+    "LII": {
+      "n": 11,
+      "closed": 11
+    },
+    "LIL": {
+      "n": 11,
+      "closed": 11
+    },
+    "LLI": {
+      "n": 11,
+      "closed": 11
+    },
+    "LLL": {
+      "n": 11,
+      "closed": 11
+    }
+  },
+  "camera_swap": {
+    "II": {
+      "n": 11,
+      "closed": 0
+    },
+    "IL": {
+      "n": 11,
+      "closed": 10
+    },
+    "LI": {
+      "n": 11,
+      "closed": 1
+    },
+    "LL": {
+      "n": 11,
+      "closed": 11
+    }
+  }
+}

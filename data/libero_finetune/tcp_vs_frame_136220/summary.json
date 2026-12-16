@@ -1,0 +1,587 @@
+{
+  "overall": {
+    "frame": {
+      "n": 480,
+      "success": 382,
+      "pct": 79.58333333333333,
+      "steps": 99533,
+      "executed": 99533,
+      "tokens": 9953306,
+      "tokens_per_step": 100.00006028151468,
+      "median_wall_s": 99.72751335598878,
+      "median_success_steps": 95.5,
+      "stops": {
+        "environment_success": 382,
+        "max_steps": 98
+      },
+      "parse_examples": {},
+      "three_seed_sd_pp": 2.5259074277046127
+    },
+    "tcp": {
+      "n": 480,
+      "success": 367,
+      "pct": 76.45833333333333,
+      "steps": 106091,
+      "executed": 106080,
+      "tokens": 5232676,
+      "tokens_per_step": 49.32252500212082,
+      "median_wall_s": 68.46959531048196,
+      "median_success_steps": 99,
+      "stops": {
+        "environment_success": 367,
+        "max_steps": 102,
+        "parse_error": 11
+      },
+      "parse_examples": {
+        "A nonzero motion needs a nonzero direction or axis": 9,
+        "Expected nonnegative distance and gripper openness in [0,1]": 2
+      },
+      "three_seed_sd_pp": 0.7216878364870322
+    },
+    "official": {
+      "n": 480,
+      "success": 439,
+      "pct": 91.45833333333333,
+      "steps": 74450,
+      "executed": 74450,
+      "tokens": 7445005,
+      "tokens_per_step": 100.00006715916723,
+      "median_wall_s": 91.6745363259979,
+      "median_success_steps": 106,
+      "stops": {
+        "max_steps": 41,
+        "environment_success": 439
+      },
+      "parse_examples": {},
+      "three_seed_sd_pp": 2.8182810955143087
+    }
+  },
+  "seeds": {
+    "frame": {
+      "7": {
+        "n": 160,
+        "success": 132,
+        "pct": 82.5,
+        "steps": 31270,
+        "executed": 31270,
+        "tokens": 3127001,
+        "tokens_per_step": 100.0000319795331,
+        "median_wall_s": 98.87438876599481,
+        "median_success_steps": 96.5,
+        "stops": {
+          "environment_success": 132,
+          "max_steps": 28
+        },
+        "parse_examples": {}
+      },
+      "107": {
+        "n": 160,
+        "success": 125,
+        "pct": 78.125,
+        "steps": 34147,
+        "executed": 34147,
+        "tokens": 3414702,
+        "tokens_per_step": 100.000058570299,
+        "median_wall_s": 127.32009369849402,
+        "median_success_steps": 96,
+        "stops": {
+          "environment_success": 125,
+          "max_steps": 35
+        },
+        "parse_examples": {}
+      },
+      "207": {
+        "n": 160,
+        "success": 125,
+        "pct": 78.125,
+        "steps": 34116,
+        "executed": 34116,
+        "tokens": 3411603,
+        "tokens_per_step": 100.00008793527964,
+        "median_wall_s": 83.5891696250037,
+        "median_success_steps": 94,
+        "stops": {
+          "environment_success": 125,
+          "max_steps": 35
+        },
+        "parse_examples": {}
+      }
+    },
+    "tcp": {
+      "7": {
+        "n": 160,
+        "success": 123,
+        "pct": 76.875,
+        "steps": 34452,
+        "executed": 34448,
+        "tokens": 1698543,
+        "tokens_per_step": 49.30172413793103,
+        "median_wall_s": 66.04244948702399,
+        "median_success_steps": 98,
+        "stops": {
+          "environment_success": 123,
+          "max_steps": 33,
+          "parse_error": 4
+        },
+        "parse_examples": {
+          "A nonzero motion needs a nonzero direction or axis": 3,
+          "Expected nonnegative distance and gripper openness in [0,1]": 1
+        }
+      },
+      "107": {
+        "n": 160,
+        "success": 121,
+        "pct": 75.625,
+        "steps": 36540,
+        "executed": 36538,
+        "tokens": 1802842,
+        "tokens_per_step": 49.338861521620146,
+        "median_wall_s": 70.29518076800741,
+        "median_success_steps": 105,
+        "stops": {
+          "environment_success": 121,
+          "max_steps": 37,
+          "parse_error": 2
+        },
+        "parse_examples": {
+          "A nonzero motion needs a nonzero direction or axis": 2
+        }
+      },
+      "207": {
+        "n": 160,
+        "success": 123,
+        "pct": 76.875,
+        "steps": 35099,
+        "executed": 35094,
+        "tokens": 1731291,
+        "tokens_per_step": 49.325935211829396,
+        "median_wall_s": 67.65586329597863,
+        "median_success_steps": 97,
+        "stops": {
+          "environment_success": 123,
+          "max_steps": 32,
+          "parse_error": 5
+        },
+        "parse_examples": {
+          "A nonzero motion needs a nonzero direction or axis": 4,
+          "Expected nonnegative distance and gripper openness in [0,1]": 1
+        }
+      }
+    },
+    "official": {
+      "7": {
+        "n": 160,
+        "success": 146,
+        "pct": 91.25,
+        "steps": 24965,
+        "executed": 24965,
+        "tokens": 2496501,
+        "tokens_per_step": 100.0000400560785,
+        "median_wall_s": 93.19268395999097,
+        "median_success_steps": 106.0,
+        "stops": {
+          "max_steps": 14,
+          "environment_success": 146
+        },
+        "parse_examples": {}
+      },
+      "107": {
+        "n": 160,
+        "success": 142,
+        "pct": 88.75,
+        "steps": 26218,
+        "executed": 26218,
+        "tokens": 2621803,
+        "tokens_per_step": 100.00011442520406,
+        "median_wall_s": 95.36471951501153,
+        "median_success_steps": 105.0,
+        "stops": {
+          "max_steps": 18,
+          "environment_success": 142
+        },
+        "parse_examples": {}
+      },
+      "207": {
+        "n": 160,
+        "success": 151,
+        "pct": 94.375,
+        "steps": 23267,
+        "executed": 23267,
+        "tokens": 2326701,
+        "tokens_per_step": 100.00004297932695,
+        "median_wall_s": 83.39547716450761,
+        "median_success_steps": 106,
+        "stops": {
+          "environment_success": 151,
+          "max_steps": 9
+        },
+        "parse_examples": {}
+      }
+    }
+  },
+  "paired": [
+    {
+      "first": "tcp",
+      "other": "frame",
+      "seed": null,
+      "n": 480,
+      "both": 316,
+      "first_only": 51,
+      "other_only": 66,
+      "neither": 47,
+      "delta_pp": -3.125
+    },
+    {
+      "first": "tcp",
+      "other": "frame",
+      "seed": 7,
+      "n": 160,
+      "both": 107,
+      "first_only": 16,
+      "other_only": 25,
+      "neither": 12,
+      "delta_pp": -5.625
+    },
+    {
+      "first": "tcp",
+      "other": "frame",
+      "seed": 107,
+      "n": 160,
+      "both": 104,
+      "first_only": 17,
+      "other_only": 21,
+      "neither": 18,
+      "delta_pp": -2.5
+    },
+    {
+      "first": "tcp",
+      "other": "frame",
+      "seed": 207,
+      "n": 160,
+      "both": 105,
+      "first_only": 18,
+      "other_only": 20,
+      "neither": 17,
+      "delta_pp": -1.25
+    },
+    {
+      "first": "tcp",
+      "other": "official",
+      "seed": null,
+      "n": 480,
+      "both": 338,
+      "first_only": 29,
+      "other_only": 101,
+      "neither": 12,
+      "delta_pp": -15.0
+    },
+    {
+      "first": "tcp",
+      "other": "official",
+      "seed": 7,
+      "n": 160,
+      "both": 111,
+      "first_only": 12,
+      "other_only": 35,
+      "neither": 2,
+      "delta_pp": -14.375
+    },
+    {
+      "first": "tcp",
+      "other": "official",
+      "seed": 107,
+      "n": 160,
+      "both": 109,
+      "first_only": 12,
+      "other_only": 33,
+      "neither": 6,
+      "delta_pp": -13.125
+    },
+    {
+      "first": "tcp",
+      "other": "official",
+      "seed": 207,
+      "n": 160,
+      "both": 118,
+      "first_only": 5,
+      "other_only": 33,
+      "neither": 4,
+      "delta_pp": -17.5
+    },
+    {
+      "first": "frame",
+      "other": "official",
+      "seed": null,
+      "n": 480,
+      "both": 356,
+      "first_only": 26,
+      "other_only": 83,
+      "neither": 15,
+      "delta_pp": -11.875
+    },
+    {
+      "first": "frame",
+      "other": "official",
+      "seed": 7,
+      "n": 160,
+      "both": 122,
+      "first_only": 10,
+      "other_only": 24,
+      "neither": 4,
+      "delta_pp": -8.75
+    },
+    {
+      "first": "frame",
+      "other": "official",
+      "seed": 107,
+      "n": 160,
+      "both": 114,
+      "first_only": 11,
+      "other_only": 28,
+      "neither": 7,
+      "delta_pp": -10.625
+    },
+    {
+      "first": "frame",
+      "other": "official",
+      "seed": 207,
+      "n": 160,
+      "both": 120,
+      "first_only": 5,
+      "other_only": 31,
+      "neither": 4,
+      "delta_pp": -16.25
+    }
+  ],
+  "tasks": [
+    {
+      "task": 0,
+      "bowl": "盘子与烤盅之间",
+      "frame": 43,
+      "tcp": 42,
+      "official": 39,
+      "n": 48,
+      "tcp_minus_frame": -1
+    },
+    {
+      "task": 1,
+      "bowl": "烤盅旁",
+      "frame": 33,
+      "tcp": 28,
+      "official": 47,
+      "n": 48,
+      "tcp_minus_frame": -5
+    },
+    {
+      "task": 2,
+      "bowl": "桌面中央",
+      "frame": 47,
+      "tcp": 47,
+      "official": 45,
+      "n": 48,
+      "tcp_minus_frame": 0
+    },
+    {
+      "task": 3,
+      "bowl": "饼干盒上",
+      "frame": 47,
+      "tcp": 45,
+      "official": 46,
+      "n": 48,
+      "tcp_minus_frame": -2
+    },
+    {
+      "task": 4,
+      "bowl": "木柜上层抽屉内",
+      "frame": 40,
+      "tcp": 26,
+      "official": 37,
+      "n": 48,
+      "tcp_minus_frame": -14
+    },
+    {
+      "task": 5,
+      "bowl": "烤盅上",
+      "frame": 41,
+      "tcp": 38,
+      "official": 46,
+      "n": 48,
+      "tcp_minus_frame": -3
+    },
+    {
+      "task": 6,
+      "bowl": "饼干盒旁",
+      "frame": 42,
+      "tcp": 46,
+      "official": 48,
+      "n": 48,
+      "tcp_minus_frame": 4
+    },
+    {
+      "task": 7,
+      "bowl": "炉灶上",
+      "frame": 17,
+      "tcp": 24,
+      "official": 44,
+      "n": 48,
+      "tcp_minus_frame": 7
+    },
+    {
+      "task": 8,
+      "bowl": "盘子旁",
+      "frame": 38,
+      "tcp": 39,
+      "official": 43,
+      "n": 48,
+      "tcp_minus_frame": 1
+    },
+    {
+      "task": 9,
+      "bowl": "木柜上",
+      "frame": 34,
+      "tcp": 32,
+      "official": 44,
+      "n": 48,
+      "tcp_minus_frame": -2
+    }
+  ],
+  "first_state_comparison": {
+    "eligible": 480,
+    "exact_matches": 480
+  },
+  "isaac": {
+    "frame": {
+      "easg": {
+        "n": 8,
+        "success": 0,
+        "parsed": 14,
+        "replies": 1644,
+        "executed": 14,
+        "median_wall_s": 480.1350049499888
+      },
+      "easg_native": {
+        "n": 8,
+        "success": 0,
+        "parsed": 659,
+        "replies": 659,
+        "executed": 137,
+        "median_wall_s": 480.0396611504839
+      }
+    },
+    "tcp": {
+      "easg": {
+        "n": 8,
+        "success": 0,
+        "parsed": 1063,
+        "replies": 1586,
+        "executed": 95,
+        "median_wall_s": 480.02048536852817
+      },
+      "easg_native": {
+        "n": 8,
+        "success": 1,
+        "parsed": 788,
+        "replies": 788,
+        "executed": 62,
+        "median_wall_s": 480.0072995949886
+      }
+    },
+    "official": {
+      "easg": {
+        "n": 8,
+        "success": 0,
+        "parsed": 0,
+        "replies": 1288,
+        "executed": 0,
+        "median_wall_s": 480.00030626149965
+      },
+      "easg_native": {
+        "n": 8,
+        "success": 0,
+        "parsed": 723,
+        "replies": 723,
+        "executed": 415,
+        "median_wall_s": 480.02772986199125
+      }
+    }
+  },
+  "training": {
+    "common": {
+      "learning_rate": 5e-05,
+      "num_train_epochs": 70.0,
+      "per_device_train_batch_size": 4,
+      "gradient_accumulation_steps": 2,
+      "max_seq_length": 8192,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05,
+      "ce_weight": 5.0,
+      "gripper_ce_weight": 5.0,
+      "sign_format_weight": 1.0,
+      "digit_format_weight": 1.0,
+      "lr_scheduler_type": "cosine",
+      "warmup_ratio": 0.04,
+      "weight_decay": 0.0,
+      "bf16": true,
+      "optim": "adamw_torch",
+      "seed": 42,
+      "answer_only_logits": true,
+      "channels_last_vision_patches": true
+    },
+    "details": {
+      "frame": {
+        "step": 136220,
+        "epoch": 70.0,
+        "training_seed": 42,
+        "resume": "libero-finetune/outputs/libero_spatial_lora70/checkpoint-9600",
+        "last_logged_loss": 0.29573988914489746,
+        "hash": "519b388fa0b19910575113f0812ead8e7e3668db881159423fac1ebda1788284",
+        "start_utc": "2026-12-04T04:01:33.377587+00:00",
+        "end_utc": "2026-12-06T01:40:18.880550+00:00",
+        "training_elapsed_s": 164325.502963
+      },
+      "tcp": {
+        "step": 136220,
+        "epoch": 70.0,
+        "training_seed": 42,
+        "resume": null,
+        "last_logged_loss": 0.8779739379882813,
+        "hash": "83de51faf4b0089383989a982bf5da1d8ce0e866b22d7669749d80653d331d94",
+        "start_utc": "2026-12-06T01:40:18.891147+00:00",
+        "end_utc": "2026-12-07T18:37:18.435271+00:00",
+        "training_elapsed_s": 147419.544124
+      }
+    },
+    "audit": {
+      "byte_equal_pngs": 124500,
+      "matching_rgb_images": 124500,
+      "paired_rows": 62250,
+      "tasks": 10,
+      "demonstrations": 500,
+      "metadata_fields": [
+        "source_hdf5",
+        "task_slug",
+        "instruction",
+        "demo",
+        "observation_frame_index",
+        "supervised_action_index",
+        "alignment",
+        "terminal_observation",
+        "task_state",
+        "current_gripper_openness",
+        "current_ee_position_m",
+        "current_ee_axis_angle_rad",
+        "raw_libero_action",
+        "source_image_convention",
+        "exported_vertical_flip"
+      ],
+      "ordered_id_and_image_digest": "2d68e14d026150fad60588e55bb57a82dea4352664bbdbb12a2c47f2b9939bc9",
+      "manifests": {
+        "frame": "5d8c8774abb8e6af39032ae62da88141695ad93f37b70aaeb2d0863bcadb432a",
+        "tcp": "a7a2a4231347e61de1da0e0621bb7bbcfed00c8236c4abeb011be8ac1980f19e"
+      }
+    }
+  },
+  "paper_pct": 92.5,
+  "paper_pm": 2.08
+}

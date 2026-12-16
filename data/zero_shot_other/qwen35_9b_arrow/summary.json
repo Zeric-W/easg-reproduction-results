@@ -1,0 +1,22 @@
+{
+  "baseline": {
+    "successes": 0,
+    "trials": 3,
+    "success_rate": 0.0,
+    "mean_turns_all": 27.333333333333332,
+    "mean_elapsed_sim_s_all": 21.841666666666665,
+    "mean_elapsed_wall_s_all": 1536.1036836373387,
+    "mean_completion_sim_s": null,
+    "mean_completion_wall_s": null
+  },
+  "arrow": {
+    "successes": 0,
+    "trials": 3,
+    "success_rate": 0.0,
+    "mean_turns_all": 22.666666666666668,
+    "mean_elapsed_sim_s_all": 25.355555555555554,
+    "mean_elapsed_wall_s_all": 1962.790086523979,
+    "mean_completion_sim_s": null,
+    "mean_completion_wall_s": null
+  }
+}

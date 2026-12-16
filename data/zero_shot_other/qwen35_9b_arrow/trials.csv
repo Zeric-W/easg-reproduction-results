@@ -1,0 +1,7 @@
+condition,pair,model,termination,success,lifted_while_grasped,placed,turns,elapsed_sim_s,elapsed_wall_s,inference_s,action_errors,completion_sim_s,completion_wall_s
+arrow,1,surogate/Qwen3.5-9B-NVFP4,model_no_final_action,False,False,False,12,16.55,1111.4491877650144,1039.6671012187144,4,,
+baseline,1,surogate/Qwen3.5-9B-NVFP4,model_no_final_action,False,True,False,30,23.2,1756.7206214710604,1644.7784916807432,16,,
+arrow,2,surogate/Qwen3.5-9B-NVFP4,model_no_final_action,False,False,False,37,25.491666666666667,3002.837216674001,2877.4659091696376,26,,
+baseline,2,surogate/Qwen3.5-9B-NVFP4,model_no_final_action,False,False,False,38,22.3,1884.0741271709558,1779.5346542341867,26,,
+arrow,3,surogate/Qwen3.5-9B-NVFP4,model_no_final_action,False,False,False,19,34.025,1774.0838551329216,1627.8523124618223,3,,
+baseline,3,surogate/Qwen3.5-9B-NVFP4,model_no_final_action,False,False,False,14,20.025,967.5163022699999,888.4700662312098,4,,

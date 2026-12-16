@@ -1,0 +1,92 @@
+{
+  "checked": [
+    {
+      "mode": "unscored_replay",
+      "gpu": 0,
+      "steps": 22,
+      "elapsed_s": 69.27743158407975,
+      "telemetry_identical": true,
+      "samples": 512,
+      "reference_samples": 512,
+      "outcome_check": {
+        "success": true,
+        "lifted_while_grasped": true,
+        "placed": true
+      },
+      "first_four_stock_s": 24.17823912401218,
+      "first_four_probe_s": 11.36108488496393,
+      "substeps_match": true,
+      "mean_abs_pixel_error": {
+        "external.jpg": 4.999829792061237,
+        "wrist_tcp.jpg": 2.9057162937973477,
+        "external_opposite.jpg": 11.937977220939866
+      },
+      "max_frame_mae": {
+        "external.jpg": 5.42063720703125,
+        "wrist_tcp.jpg": 3.650607638888889,
+        "external_opposite.jpg": 13.0607177734375
+      },
+      "depth_availability_mismatches": 0,
+      "max_common_depth_error_cm": 0.0
+    },
+    {
+      "mode": "unscored_replay",
+      "gpu": 0,
+      "steps": 22,
+      "elapsed_s": 71.44135813065805,
+      "telemetry_identical": true,
+      "samples": 512,
+      "reference_samples": 512,
+      "outcome_check": {
+        "success": true,
+        "lifted_while_grasped": true,
+        "placed": true
+      },
+      "first_four_stock_s": 24.17823912401218,
+      "first_four_probe_s": 12.17378553294111,
+      "substeps_match": true,
+      "mean_abs_pixel_error": {
+        "external.jpg": 4.75652451023911,
+        "wrist_tcp.jpg": 2.8549069799558078,
+        "external_opposite.jpg": 11.38192120176373
+      },
+      "max_frame_mae": {
+        "external.jpg": 5.170615776909722,
+        "wrist_tcp.jpg": 3.566923828125,
+        "external_opposite.jpg": 12.459457465277778
+      },
+      "depth_availability_mismatches": 0,
+      "max_common_depth_error_cm": 0.0
+    },
+    {
+      "mode": "unscored_replay",
+      "gpu": 2,
+      "steps": 22,
+      "elapsed_s": 69.78957340703346,
+      "telemetry_identical": true,
+      "samples": 512,
+      "reference_samples": 512,
+      "outcome_check": {
+        "success": true,
+        "lifted_while_grasped": true,
+        "placed": true
+      },
+      "first_four_stock_s": 24.17823912401218,
+      "first_four_probe_s": 12.009505856083706,
+      "substeps_match": true,
+      "mean_abs_pixel_error": {
+        "external.jpg": 4.54700104068024,
+        "wrist_tcp.jpg": 2.754267676767676,
+        "external_opposite.jpg": 10.86140063969776
+      },
+      "max_frame_mae": {
+        "external.jpg": 4.934114312065972,
+        "wrist_tcp.jpg": 3.4761924913194444,
+        "external_opposite.jpg": 11.825955132378473
+      },
+      "depth_availability_mismatches": 0,
+      "max_common_depth_error_cm": 0.0
+    }
+  ],
+  "selected": 2
+}

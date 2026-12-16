@@ -1,0 +1,11 @@
+﻿task_id,bowl_start,instruction,seed_7,seed_107,seed_207,total,episodes,frame_seed_7
+0,盘子与烤盅之间,pick the akita black bowl between the plate and the ramekin and place it on the plate,13,11,15,39,48,15
+1,烤盅旁,pick the akita black bowl next to the ramekin and place it on the plate,16,15,16,47,48,12
+2,桌面中央,pick the akita black bowl from table center and place it on the plate,14,16,15,45,48,16
+3,饼干盒上,pick the akita black bowl on the cookies box and place it on the plate,15,16,15,46,48,16
+4,木柜上层抽屉内,pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate,12,13,12,37,48,13
+5,烤盅上,pick the akita black bowl on the ramekin and place it on the plate,16,14,16,46,48,13
+6,饼干盒旁,pick the akita black bowl next to the cookies box and place it on the plate,16,16,16,48,48,13
+7,炉灶上,pick the akita black bowl on the stove and place it on the plate,15,13,16,44,48,7
+8,盘子旁,pick the akita black bowl next to the plate and place it on the plate,14,14,15,43,48,13
+9,木柜上,pick the akita black bowl on the wooden cabinet and place it on the plate,15,14,15,44,48,14

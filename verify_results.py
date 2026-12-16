@@ -1,0 +1,106 @@
+"""Verify headline metrics against scored episodes, using only Python's standard library."""
+import csv
+import json
+import math
+import statistics
+from collections import Counter, defaultdict
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+SPEED = BASE / 'speed_study_20261216'
+
+
+def read_csv(path):
+    with (BASE / path).open(encoding='utf-8-sig', newline='') as handle:
+        return list(csv.DictReader(handle))
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def equal(actual, expected, label):
+    check(actual == expected, f'{label}: {actual!r} != {expected!r}')
+
+
+def verify_model_results():
+    trials = read_csv('data/zero_shot_397b/trials.csv')
+    equal(len(trials), 180, 'zero-shot count')
+    equal(len({(r['round'], r['trial'], r['task']) for r in trials}), 180, 'distinct trials')
+    equal(sorted(Counter(r['task'] for r in trials).values()), [30]*6, 'trials per task')
+    equal(sum(r['success'] == 'True' for r in trials), 47, 'zero-shot successes')
+    equal(sum(int(r['unscored_starts']) for r in trials), 247, 'unscored starts')
+    paired = read_csv('data/libero_finetune/tcp_vs_frame_136220/episodes.csv')
+    groups = defaultdict(dict)
+    for r in paired:
+        key = r['seed'], r['task'], r['state']
+        check(key not in groups[r['branch']], 'duplicate LIBERO episode')
+        groups[r['branch']][key] = r['success']
+    equal(set(groups), {'frame','tcp','official'}, 'LIBERO branches')
+    for branch, successes in [('official',439), ('frame',382), ('tcp',367)]:
+        equal(len(groups[branch]), 480, branch)
+        equal(groups[branch].keys(), groups['official'].keys(), branch + ' episode keys')
+        equal(sum(v == 'True' for v in groups[branch].values()), successes, branch)
+    official = read_csv('data/libero_finetune/official_480/episodes.csv')
+    equal(len(official), 480, 'official episode count')
+    check(all(groups['official'][r['seed'], r['task_id'], r['init_state']] == r['success']
+              for r in official), 'official outcomes do not match')
+    print('Isaac 47/180. LIBERO-Spatial official 439, frame 382, TCP 367 of 480 paired episodes.')
+
+
+def verify_speed(wave):
+    folder = SPEED / f'wave{wave}'
+    protocol = json.loads((folder / 'protocol.json').read_text())
+    rows = read_csv(folder / 'all_trials.csv')
+    master = {r['condition']:r for r in read_csv(folder / 'master_pareto.csv')}
+    groups = defaultdict(list)
+    equal(len(master), 15 + 3*(wave-4), 'number of policies')
+    equal(len(rows), 3*len(master), 'number of speed trials')
+    for r in rows:
+        tag = (r['condition'], r['seed'])
+        groups[r['condition']].append(r)
+        elapsed = float(r['total_wall_s'])
+        check(math.isclose(elapsed, float(r['sim_wall_s']) + float(r['inference_s']), abs_tol=1e-5), tag)
+        equal(int(r['success']), int(r['lift'])*int(r['place']), tag)
+        equal(int(r['within_120s']), int(elapsed <= 120), tag)
+    equal(set(groups),set(master), 'policy names')
+    for policy, trials in groups.items():
+        equal(sorted(int(t['seed']) for t in trials), [42,1042,2042], policy)
+        for k in ['success','lift','place','within_120s']:
+            equal(sum(int(t[k]) for t in trials), int(master[policy][k]), (policy,k))
+        mean = statistics.mean(float(t['total_wall_s']) for t in trials)
+        check(math.isclose(mean, float(master[policy]['mean_wall_s']),abs_tol=1e-5), policy)
+        fast = sum(int(t['success'])*int(t['within_120s']) for t in trials)
+        equal(fast,int(master[policy]['success_within_120s']),policy)
+    if (folder / 'requests.csv').is_file():
+        requests = read_csv(folder / 'requests.csv')
+        for name in protocol['conditions']:
+            for trial in groups[name]:
+                steps = [r for r in requests if (r['condition'],r['seed']) == (name, trial['seed'])]
+                equal(len(steps), int(trial['requests']), (name, trial['seed']))
+    if wave == 5:
+        replay = json.loads((folder/'sim_render_false_check.json').read_text())
+        if protocol['use_render_false']:
+            check(all(replay[k] for k in ('telemetry_identical','substeps_match','controller_ticks_match',
+                                          'pixel_comparable','eligible')), 'replay check')
+            equal((replay['samples'],replay['reference_samples']), (512,512), 'telemetry count')
+            equal(replay['max_common_depth_error_cm'],0,'depth mismatch')
+            check(replay['outcome_check']['success'],'reference placement')
+        before = read_csv(SPEED/'wave4/all_trials.csv')
+        new = {(r['condition'],r['seed']):r for r in rows}
+        for r in before:
+            current = new[r['condition'],r['seed']]
+            for field in ('success','lift','place','turns','total_wall_s'):
+                equal(float(r[field]),float(current[field]),(r['condition'],field))
+    print(f'Wave {wave} cumulative: {len(groups)} policies, {len(rows)} episodes. '
+          f'{sum(int(r["success"]) for r in rows)} successes, '
+          f'{sum(int(r["success"])*int(r["within_120s"]) for r in rows)} successful within 120 s.')
+
+
+if __name__ == '__main__':
+    verify_model_results()
+    verify_speed(4)
+    if (SPEED/'wave5').exists():
+        verify_speed(5)
+    equal(len(list((BASE/'videos').rglob('*.mp4'))), 19, 'video count')

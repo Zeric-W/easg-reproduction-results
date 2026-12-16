@@ -1,0 +1,15 @@
+{
+  "gpu": 6,
+  "model": "gittensor-model-hub/Qwen3.8-27B-NVFP4-RTX5090",
+  "backend": "flashinfer_cutlass",
+  "kv_cache_dtype": "fp8",
+  "max_model_len": 49152,
+  "limit_mm_per_prompt": {
+    "image": 120,
+    "video": 0
+  },
+  "prefix_caching": true,
+  "started_utc": "2026-12-16T03:25:37Z",
+  "health_http": 200,
+  "checked_utc": "2026-12-16T07:05:24+00:00"
+}

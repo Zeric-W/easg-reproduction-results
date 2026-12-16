@@ -1,0 +1,185 @@
+{
+  "episodes": 480,
+  "success": 439,
+  "pct": 91.45833333333333,
+  "stop_reasons": {
+    "max_steps": 41,
+    "environment_success": 439
+  },
+  "steps": 74450,
+  "executed": 74450,
+  "output_tokens": 7445005,
+  "parse_errors": 0,
+  "median_episode_wall_s": 91.6745363259979,
+  "per_seed": {
+    "7": {
+      "episodes": 160,
+      "success": 146,
+      "pct": 91.25,
+      "stop_reasons": {
+        "max_steps": 14,
+        "environment_success": 146
+      },
+      "steps": 24965,
+      "executed": 24965,
+      "output_tokens": 2496501,
+      "parse_errors": 0,
+      "median_episode_wall_s": 93.19268395999097
+    },
+    "107": {
+      "episodes": 160,
+      "success": 142,
+      "pct": 88.75,
+      "stop_reasons": {
+        "max_steps": 18,
+        "environment_success": 142
+      },
+      "steps": 26218,
+      "executed": 26218,
+      "output_tokens": 2621803,
+      "parse_errors": 0,
+      "median_episode_wall_s": 95.36471951501153
+    },
+    "207": {
+      "episodes": 160,
+      "success": 151,
+      "pct": 94.375,
+      "stop_reasons": {
+        "environment_success": 151,
+        "max_steps": 9
+      },
+      "steps": 23267,
+      "executed": 23267,
+      "output_tokens": 2326701,
+      "parse_errors": 0,
+      "median_episode_wall_s": 83.39547716450761
+    }
+  },
+  "sd_sample_pp": 2.8182810955143087,
+  "diff_from_paper_pp": -1.0416666666666714,
+  "paired_seed7": {
+    "frame_only": 10,
+    "both": 122,
+    "neither": 4,
+    "official_only": 24
+  },
+  "matched_seed7_delta_pp": 8.75,
+  "all_three_agree": 128,
+  "all_three_actions_identical": 0,
+  "same_initial_states_n": 160,
+  "first_rollout_utc": "2026-12-07T03:17:22.864802+00:00",
+  "last_rollout_utc": "2026-12-07T03:47:59.172890+00:00",
+  "closed_loop_wall_s": 1836.3080883026123,
+  "per_task": [
+    {
+      "task_id": 0,
+      "bowl_start": "盘子与烤盅之间",
+      "instruction": "pick the akita black bowl between the plate and the ramekin and place it on the plate",
+      "seed_7": 13,
+      "seed_107": 11,
+      "seed_207": 15,
+      "total": 39,
+      "episodes": 48,
+      "frame_seed_7": 15
+    },
+    {
+      "task_id": 1,
+      "bowl_start": "烤盅旁",
+      "instruction": "pick the akita black bowl next to the ramekin and place it on the plate",
+      "seed_7": 16,
+      "seed_107": 15,
+      "seed_207": 16,
+      "total": 47,
+      "episodes": 48,
+      "frame_seed_7": 12
+    },
+    {
+      "task_id": 2,
+      "bowl_start": "桌面中央",
+      "instruction": "pick the akita black bowl from table center and place it on the plate",
+      "seed_7": 14,
+      "seed_107": 16,
+      "seed_207": 15,
+      "total": 45,
+      "episodes": 48,
+      "frame_seed_7": 16
+    },
+    {
+      "task_id": 3,
+      "bowl_start": "饼干盒上",
+      "instruction": "pick the akita black bowl on the cookies box and place it on the plate",
+      "seed_7": 15,
+      "seed_107": 16,
+      "seed_207": 15,
+      "total": 46,
+      "episodes": 48,
+      "frame_seed_7": 16
+    },
+    {
+      "task_id": 4,
+      "bowl_start": "木柜上层抽屉内",
+      "instruction": "pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate",
+      "seed_7": 12,
+      "seed_107": 13,
+      "seed_207": 12,
+      "total": 37,
+      "episodes": 48,
+      "frame_seed_7": 13
+    },
+    {
+      "task_id": 5,
+      "bowl_start": "烤盅上",
+      "instruction": "pick the akita black bowl on the ramekin and place it on the plate",
+      "seed_7": 16,
+      "seed_107": 14,
+      "seed_207": 16,
+      "total": 46,
+      "episodes": 48,
+      "frame_seed_7": 13
+    },
+    {
+      "task_id": 6,
+      "bowl_start": "饼干盒旁",
+      "instruction": "pick the akita black bowl next to the cookies box and place it on the plate",
+      "seed_7": 16,
+      "seed_107": 16,
+      "seed_207": 16,
+      "total": 48,
+      "episodes": 48,
+      "frame_seed_7": 13
+    },
+    {
+      "task_id": 7,
+      "bowl_start": "炉灶上",
+      "instruction": "pick the akita black bowl on the stove and place it on the plate",
+      "seed_7": 15,
+      "seed_107": 13,
+      "seed_207": 16,
+      "total": 44,
+      "episodes": 48,
+      "frame_seed_7": 7
+    },
+    {
+      "task_id": 8,
+      "bowl_start": "盘子旁",
+      "instruction": "pick the akita black bowl next to the plate and place it on the plate",
+      "seed_7": 14,
+      "seed_107": 14,
+      "seed_207": 15,
+      "total": 43,
+      "episodes": 48,
+      "frame_seed_7": 13
+    },
+    {
+      "task_id": 9,
+      "bowl_start": "木柜上",
+      "instruction": "pick the akita black bowl on the wooden cabinet and place it on the plate",
+      "seed_7": 15,
+      "seed_107": 14,
+      "seed_207": 15,
+      "total": 44,
+      "episodes": 48,
+      "frame_seed_7": 14
+    }
+  ]
+}
