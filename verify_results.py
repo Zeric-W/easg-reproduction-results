@@ -1,7 +1,9 @@
 """Verify headline metrics against scored episodes, using only Python's standard library."""
 import csv
+import hashlib
 import json
 import math
+import re
 import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -81,12 +83,38 @@ def verify_speed(wave):
                 equal(len(steps), int(trial['requests']), (name, trial['seed']))
     if wave == 5:
         replay = json.loads((folder/'sim_render_false_check.json').read_text())
+        checksum = next(v for k, v in protocol['source_sha256'].items()
+                        if k.endswith('sim_render_false_check.json'))
+        equal(hashlib.sha256((folder/'sim_render_false_check.json').read_bytes()).hexdigest(),
+              checksum, 'open-loop replay SHA-256')
+        equal(protocol['max_turns'], 26, 'Wave 5 turn limit')
+        equal({k[:4]: v for k, v in protocol['max_translation_cm'].items()},
+              {'W5_A': 6, 'W5_B': 6, 'W5_C': 10}, 'translation caps')
         if protocol['use_render_false']:
             check(all(replay[k] for k in ('telemetry_identical','substeps_match','controller_ticks_match',
                                           'pixel_comparable','eligible')), 'replay check')
             equal((replay['samples'],replay['reference_samples']), (512,512), 'telemetry count')
             equal(replay['max_common_depth_error_cm'],0,'depth mismatch')
+            equal(replay['depth_availability_mismatches'], 0, 'missing depth')
+            equal((replay['observed_ticks'],replay['observed_substeps']),
+                  (replay['reference_ticks'],replay['reference_substeps']), 'physics steps')
             check(replay['outcome_check']['success'],'reference placement')
+        requests = read_csv(folder/'requests.csv')
+        equal(len(requests), 234, 'Wave 5 requests')
+        check(all(r['regex_match'] == 'True' and int(r['invalid']) == 0
+                  and re.fullmatch(protocol['regex'][r['condition']], r['action']) for r in requests),
+              'action format')
+        for r in requests:
+            cap = protocol['max_translation_cm'][r['condition']]
+            check(float(r['translation_cm']) <= cap, 'move longer than configured limit')
+        long_moves = [r for r in requests if float(r['translation_cm']) > 6]
+        equal(Counter(r['seed'] for r in long_moves),
+              Counter({'42': 3,'1042': 1,'2042': 2}), 'long moves by seed')
+        check(all(r['is_holding_candidate'] == 'False' for r in long_moves), 'long carry')
+        equal(sum(r['progress_cue']=='True' for r in requests),32,'progress cues')
+        taper = [r for r in requests if int(r['budget'])==256]
+        equal(len(taper),11,'reduced carry budget')
+        equal(sum(int(r['reasoning_tokens']) >= 255 for r in taper),9,'near cap')
         before = read_csv(SPEED/'wave4/all_trials.csv')
         new = {(r['condition'],r['seed']):r for r in rows}
         for r in before:

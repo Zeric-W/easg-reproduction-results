@@ -1,0 +1,7 @@
+seed,scope,eligible_turns,measured_wall_s,tokens_removed,estimated_savings_s,estimated_wall_s,remaining_over_120_s
+1042,after_first_three_candidates,9,138.942,809,9.557,129.385,9.385
+1042,all_candidates,12,138.942,954,11.313,127.630,7.630
+1042,all_turns,18,138.942,1131,13.505,125.438,5.438
+2042,after_first_three_candidates,9,165.797,1095,13.710,152.086,32.086
+2042,all_candidates,12,165.797,1180,14.790,151.007,31.007
+2042,all_turns,19,165.797,1436,17.756,148.040,28.040
