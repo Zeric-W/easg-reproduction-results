@@ -12,7 +12,7 @@ plt.rcParams["figure.dpi"] = 180
 plt.rcParams["savefig.dpi"] = 180
 
 OUT = Path(__file__).resolve().parent
-DATA = OUT.parent / "speed_study_20261216/wave3/master_pareto.csv"
+DATA = OUT.parent / "budget-memory/wave3/master_pareto.csv"
 
 rows = list(csv.DictReader(DATA.open()))
 

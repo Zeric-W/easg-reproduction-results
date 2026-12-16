@@ -10,7 +10,7 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import MultipleLocator
 
 OUT = Path(__file__).resolve().parent
-speed = OUT.parent/'speed_study_20261216'
+speed = OUT.parent/'budget-memory'
 wave = 5 if (speed/'wave5/all_trials.csv').is_file() else 4
 with (speed/f'wave{wave}/all_trials.csv').open(encoding='utf-8-sig') as f:
     trials = {(r['condition'][:4], int(r['seed'])): r for r in csv.DictReader(f) if r['condition'].startswith(('W3_C','W4_','W5_'))}

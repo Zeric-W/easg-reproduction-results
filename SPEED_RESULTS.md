@@ -39,7 +39,7 @@ W4_C 种子 1042 在第六步、44.03 秒时抓起，随后又用了 94.90 秒�
 
 ### 物理一致性与渲染耗时
 
-[22 步开环回放](speed_study_20261216/wave5/sim_render_false_check.json) 的 512 个遥测样本、7,149 个物理子步、4,086 个控制器时钟都一致，共同有效深度的最大差值为 0 cm，终局仍成功。三视图的平均像素误差与参考回放相近，图像并非逐像素相同。纯物理过渡模式通过一致性检查并被用于本轮闭环实验。
+[22 步开环回放](budget-memory/wave5/sim_render_false_check.json) 的 512 个遥测样本、7,149 个物理子步、4,086 个控制器时钟都一致，共同有效深度的最大差值为 0 cm，终局仍成功。三视图的平均像素误差与参考回放相近，图像并非逐像素相同。纯物理过渡模式通过一致性检查并被用于本轮闭环实验。
 
 这次回放用了 **76.31 秒**，参考回放为 **69.79 秒**，多用 6.52 秒（约 9.3%）。一次回放没有体现提速，也不足以将耗时差完全归因于渲染开关。回放复用已有动作，不计入九次闭环评测。
 
@@ -58,7 +58,7 @@ W4_C 种子 1042 在第六步、44.03 秒时抓起，随后又用了 94.90 秒�
 
 234 次请求全部满足动作格式约束，但其中 13 步记录了动作执行错误。最快的失败局为 B 种子 2042，用时 185.97 秒。第五轮没有改写第四轮的成功记录。若继续实验，建议保留 W4_C 的 6 cm 动作上限、渲染策略和 28 步预算，先单独检验抓空后的视觉确认与重新对准。
 
-[第五轮报告](speed_study_20261216/WAVE5_REPORT.md) · [冻结协议与源码哈希](speed_study_20261216/wave5/protocol.json) · [逐步请求](speed_study_20261216/wave5/requests.csv) · [物理判定](speed_study_20261216/wave5/physical_checks.csv) · [全部 54 局](speed_study_20261216/wave5/all_trials.csv) · [18 组比较](speed_study_20261216/wave5/master_pareto.csv)
+[第五轮报告](budget-memory/WAVE5_REPORT.md) · [冻结协议与源码哈希](budget-memory/wave5/protocol.json) · [逐步请求](budget-memory/wave5/requests.csv) · [物理判定](budget-memory/wave5/physical_checks.csv) · [全部 54 局](budget-memory/wave5/all_trials.csv) · [18 组比较](budget-memory/wave5/master_pareto.csv)
 
 ## 缩减思考预算能省多少时间？
 
@@ -71,10 +71,10 @@ W4_C 种子 1042 在第六步、44.03 秒时抓起，随后又用了 94.90 秒�
 
 如果保留前三个候选持物回合，后续九个候选回合全部压缩，两条轨迹分别省约 9.56 秒和 13.71 秒。**即使不考虑动作质量损失，这些节省也不足以达到两分钟。** 实际闭环中，预算还会改变动作、抓取成败和后续观测。因此表中三种假设不能当作实测加速比或第五轮的成功预测。
 
-[计算脚本](speed_study_20261216/estimate_taper.py) · [六组估算明细](speed_study_20261216/wave4/taper_estimates.csv) · [原始逐步计时](speed_study_20261216/wave4/requests.csv)
+[计算脚本](budget-memory/estimate_taper.py) · [六组估算明细](budget-memory/wave4/taper_estimates.csv) · [原始逐步计时](budget-memory/wave4/requests.csv)
 
 ## 数据与复核
 
-- [前 3 轮分析](SPEED_STUDY.md) · [Wave 1](speed_study_20261216/WAVE1_REPORT.md) · [Wave 2](speed_study_20261216/WAVE2_REPORT.md) · [Wave 3](speed_study_20261216/WAVE3_REPORT.md)
-- [Wave 4 完整报告](speed_study_20261216/WAVE4_REPORT.md) · [45 局逐局数据](speed_study_20261216/wave4/all_trials.csv) · [15 组汇总](speed_study_20261216/wave4/master_pareto.csv) · [逐步请求](speed_study_20261216/wave4/requests.csv) · [物理判定](speed_study_20261216/wave4/physical_checks.csv)
+- [前 3 轮分析](SPEED_STUDY.md) · [Wave 1](budget-memory/WAVE1_REPORT.md) · [Wave 2](budget-memory/WAVE2_REPORT.md) · [Wave 3](budget-memory/WAVE3_REPORT.md)
+- [Wave 4 完整报告](budget-memory/WAVE4_REPORT.md) · [45 局逐局数据](budget-memory/wave4/all_trials.csv) · [15 组汇总](budget-memory/wave4/master_pareto.csv) · [逐步请求](budget-memory/wave4/requests.csv) · [物理判定](budget-memory/wave4/physical_checks.csv)
 - 图表由 [banana_wall_time.py](figures/banana_wall_time.py) 根据累积逐局 CSV 生成。重绘需安装 Matplotlib。深蓝为推理，浅蓝包含仿真和其他开销，绿色菱形表示成功，红色虚线为 120 秒。

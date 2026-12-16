@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
-SPEED = BASE / 'speed_study_20261216'
+SPEED = BASE / 'budget-memory'
 
 
 def read_csv(path):

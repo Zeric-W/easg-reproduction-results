@@ -3,7 +3,7 @@
 - **实验环境**：`Isaac Sim`，严格隔离使用 **GPU 0 / 2 / 6**（GPU 6 跑本地 `gittensor-model-hub/Qwen3.8-27B-NVFP4-RTX5090` + `vLLM 0.34.0` + `flashinfer_cutlass` + FP8 KV Cache；GPU 0 / 2 跑 Isaac Sim）
 - 本文保留前三轮历史结果。后续评测见 [最新结果](README.md) 和 [逐局对照](SPEED_RESULTS.md)。
 - **评测场景与目标**：任务 `1.1.3` 香蕉放盘（`replace_wrist + front32`，配对 3 种子 `42 / 1042 / 2042`，严格终局物理评分、零特权信息），目标在保持/提升操作能力的前提下将**单局墙钟压到 ≤ 120 s（冲刺秒级）**
-- **本地归档**：[WAVE1_REPORT.md](speed_study_20261216/WAVE1_REPORT.md) · [WAVE2_REPORT.md](speed_study_20261216/WAVE2_REPORT.md) · [WAVE3_REPORT.md](speed_study_20261216/WAVE3_REPORT.md) · [12 组帕累托总表](speed_study_20261216/wave3/master_pareto.csv)
+- **本地归档**：[WAVE1_REPORT.md](budget-memory/WAVE1_REPORT.md) · [WAVE2_REPORT.md](budget-memory/WAVE2_REPORT.md) · [WAVE3_REPORT.md](budget-memory/WAVE3_REPORT.md) · [12 组帕累托总表](budget-memory/wave3/master_pareto.csv)
 
 ---
 
